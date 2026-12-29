@@ -1,0 +1,106 @@
+cat > prank.html <<'EOF'
+
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>لا تفتح هذه الصفحة</title>  
+<style>  
+*{box-sizing:border-box}  
+body{  
+ background:#000;  
+ color:#b00000;  
+ font-family:Arial;  
+ text-align:center;  
+ margin:0;  
+ padding:35px 15px;  
+ overflow:hidden;  
+}  
+h1{  
+ font-size:32px;  
+ animation:blink 1s infinite;  
+ margin-top:65px;  
+}  
+#message{  
+ color:#eee;  
+ font-size:23px;  
+ line-height:2;  
+ margin-top:50px;  
+}  
+#timer{  
+ font-size:65px;  
+ color:red;  
+ margin:30px;  
+}  
+button{  
+ background:#750000;  
+ color:white;  
+ border:1px solid red;  
+ padding:15px 35px;  
+ font-size:20px;  
+ border-radius:5px;  
+}  
+@keyframes blink{  
+ 50%{opacity:.15}  
+}  
+.shake{animation:shake .12s infinite}  
+@keyframes shake{  
+ 0%{transform:translate(2px,1px)}  
+ 50%{transform:translate(-2px,-1px)}  
+ 100%{transform:translate(1px,2px)}  
+}  
+</style>  
+</head>  
+<body>  <h1>⚠ تحذير أمني ⚠</h1>  <div id="message">  
+تم اكتشاف نشاط غير طبيعي...<br>  
+لا تغلق هذه الصفحة.  
+</div>  <div id="timer">10</div>  <button onclick="begin()">ابدأ الفحص</button>
+
+<script>  
+function begin(){  
+ document.querySelector("button").remove();  
+  
+ let messages=[  
+ "جاري الاتصال بالخادم المجهول...",  
+ "هناك شخص يراقب هذه الشاشة...",  
+ "تم اكتشاف وجود غير معروف...",  
+ "لا تحاول إغلاق الصفحة...",  
+ "إنه يعرف أنك تقرأ هذه الرسالة...",  
+ "لقد وصلت إلى النهاية..."  
+ ];  
+  
+ let i=0;  
+ let msg=document.getElementById("message");  
+ let timer=document.getElementById("timer");  
+ let count=10;  
+  
+ document.body.classList.add("shake");  
+  
+ let interval=setInterval(()=>{  
+   count--;  
+   timer.innerText=count;  
+  
+   if(i<messages.length){  
+     msg.innerHTML=messages[i];  
+     i++;  
+   }  
+  
+   if(count<=0){  
+     clearInterval(interval);  
+     document.body.classList.remove("shake");  
+     document.body.innerHTML=`  
+       <h1 style="margin-top:120px;color:red">  
+       لقد انتهى الفحص  
+       </h1>  
+       <p style="color:white;font-size:25px;line-height:2">  
+       لم يكن هناك أي اختراق.<br>  
+       كل ما رأيته كان مجرد وهم.<br><br>  
+       لكن هل كنت خائفاً؟  
+       </p>`;  
+   }  
+ },1000);  
+}  
+</script>  </body>  
+</html>  
+EOF  
+
