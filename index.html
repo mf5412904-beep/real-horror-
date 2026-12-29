@@ -1,0 +1,245 @@
+
+cd ~/shorouk
+
+cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى شروق ❤️</title>
+
+<style>
+* {box-sizing:border-box}
+.photo {
+ width:220px;
+ height:220px;
+ object-fit:cover;
+ border-radius:50%;
+ border:5px solid gold;
+ box-shadow:0 0 30px red;
+ display:block;
+ margin:20px auto;
+}
+body {
+ margin:0;
+ background:radial-gradient(circle,#641027,#210611,#080208);
+ color:white;
+ font-family:Tahoma,Arial;
+ text-align:center;
+ overflow-x:hidden;
+ min-height:100vh;
+}
+
+.container {
+ padding:35px 15px;
+ position:relative;
+ z-index:2;
+}
+
+h1 {
+ color:#ffd58a;
+ font-size:38px;
+ text-shadow:0 0 20px red;
+}
+
+.subtitle {
+ color:#ffb5c9;
+ font-size:20px;
+}
+
+.heart {
+ width:150px;
+ height:150px;
+ background:#e60035;
+ position:relative;
+ transform:rotate(-45deg);
+ margin:75px auto;
+ animation:beat 1.2s infinite;
+ box-shadow:0 0 35px #ff174f;
+}
+
+.heart:before,.heart:after {
+ content:"";
+ width:150px;
+ height:150px;
+ background:#e60035;
+ border-radius:50%;
+ position:absolute;
+}
+
+.heart:before {top:-75px;left:0}
+.heart:after {left:75px;top:0}
+
+.heart span {
+ position:absolute;
+ z-index:3;
+ transform:rotate(45deg);
+ width:200px;
+ top:48px;
+ left:5px;
+ color:#fff1b8;
+ font-size:34px;
+ font-weight:bold;
+ text-shadow:0 0 15px gold;
+}
+
+@keyframes beat {
+ 0%,100% {scale:1}
+ 50% {scale:1.12}
+}
+
+.poem {
+ max-width:500px;
+ margin:30px auto;
+ padding:25px 15px;
+ background:rgba(255,255,255,.08);
+ border:1px solid #d99b61;
+ border-radius:22px;
+ box-shadow:0 0 25px #8c1739;
+ line-height:2.3;
+ font-size:19px;
+ color:#ffe3c5;
+}
+
+.poem h2 {
+ color:#ffb3c9;
+}
+
+.rose {
+ font-size:45px;
+ margin:15px;
+ animation:sway 2s infinite alternate;
+}
+
+@keyframes sway {
+ from {transform:rotate(-12deg)}
+ to {transform:rotate(12deg)}
+}
+
+button {
+ background:linear-gradient(45deg,#a80032,#ff477e);
+ color:white;
+ border:1px solid #ffb3c9;
+ padding:14px 25px;
+ border-radius:30px;
+ font-size:18px;
+ margin:10px;
+ cursor:pointer;
+}
+
+.fall {
+ position:fixed;
+ top:-40px;
+ z-index:1;
+ pointer-events:none;
+ animation:fall 7s linear infinite;
+}
+
+@keyframes fall {
+ to {transform:translateY(110vh) rotate(500deg)}
+}
+
+.footer {
+ color:#ffb3c9;
+ padding:30px 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="shorouk.jpg" class="photo" alt="شروق">
+
+<div class="rose">🌹 ❤️ 🌹</div>
+
+<h1>إلى شروق</h1>
+<p class="subtitle">إنتِ حكاية جميلة في قلبي ❤️</p>
+
+<div class="heart">
+ <span>شروق</span>
+</div>
+
+<h2 style="color:#ffd58a">
+قصيدة إلى صاحبة أجمل عينين
+</h2>
+
+<div class="poem">
+
+<h2>🌹 شروق 🌹</h2>
+
+تركت حب الفاتنات لأنني<br>
+رجل تقي زاهد قوامُ
+
+<br><br>
+
+فلما رائيت رمش عينيها سقطت أرضا<br>
+أردت انهوض لكن سيف عينيها بتارو
+
+<br><br>
+
+رفعت رئسي ورايتها مندهشه<br>
+هل هي انسا او ملاكُ منزل جبارو
+
+<br><br>
+
+<div class="rose">❤️ 🌹 ❤️</div>
+
+</div>
+
+<button onclick="playMusic()" id="musicBtn">
+🎵 تشغيل الموسيقى
+</button>
+
+<audio id="music" loop>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="footer">
+<h2>شروق ❤️</h2>
+<p>بعض الأشخاص لا يشبهون أحداً...</p>
+<p>لأنهم ببساطة حكاية لا تتكرر 🌹</p>
+</div>
+
+</div>
+
+<script>
+function playMusic(){
+ let m=document.getElementById("music");
+ let b=document.getElementById("musicBtn");
+
+ if(m.paused){
+   m.play().then(()=>{
+     b.innerHTML="🔇 إيقاف الموسيقى";
+   }).catch(()=>{
+     alert("تأكد من وجود ملف romantic.mp3 داخل مجلد الموقع");
+   });
+ }else{
+   m.pause();
+   b.innerHTML="🎵 تشغيل الموسيقى";
+ }
+}
+
+let symbols=["❤️","🌹","💗","💕","🌸"];
+
+for(let i=0;i<35;i++){
+ let x=document.createElement("div");
+ x.className="fall";
+ x.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+ x.style.left=Math.random()*100+"%";
+ x.style.animationDelay=Math.random()*7+"s";
+ x.style.animationDuration=(5+Math.random()*6)+"s";
+ x.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(x);
+}
+</script>
+
+</body>
+</html>
+EOF
+
+python -m http.server 8080
+
